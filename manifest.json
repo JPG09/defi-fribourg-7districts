@@ -1,0 +1,9 @@
+{
+  "name": "Défi Solidaire - 7 Districts Fribourg",
+  "short_name": "Défi 180km",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#090d16",
+  "theme_color": "#090d16",
+  "icons": [{"src": "icon.svg", "sizes": "512x512", "type": "image/svg+xml"}]
+}

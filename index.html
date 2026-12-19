@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DÉFI SOLIDAIRE — Tour des 7 Districts (180 km)</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body oncontextmenu="return false;">
+  <div class="app" id="appBox">
+    <div class="top-bar">
+      <button class="badge" id="pseudoBtn" style="cursor:pointer;border-color:#38bdf8;color:#38bdf8">👤 <span id="pseudoVal">Coureur</span></button>
+      <button class="badge" id="streakBtn" style="cursor:pointer;background:#1e293b;border-color:#f97316;color:#fbbf24;font-weight:800" title="Comment fonctionnent les flammes ?">🔥 <span id="streakVal">0</span></button>
+      <div class="badge">⏱ <span id="timerVal">00.0s</span></div>
+      <button class="badge" id="vipBadgeBtn" style="cursor:pointer;border-color:#f59e0b;color:#fbbf24">❤️ Soutenir</button>
+      <button class="icon-btn" id="soundBtn">🔊</button>
+    </div>
+
+    <div style="text-align:center;font-size:0.75rem;color:#38bdf8;font-weight:700;letter-spacing:0.5px;margin-bottom:2px">
+      ⏳ DÉPART 28 MAI 2027 : <span id="countdownVal">...</span>
+    </div>
+    <h1>🏃‍♂️ DÉFI 7 DISTRICTS • 180 KM</h1>
+    <div class="sub">Au profit de <b>AEMO</b> & <b>SEP Fribourg (Les Maillons)</b></div>
+    <div class="ticker-wrap"><div class="ticker-move" id="mecenesTicker">🏅 Derniers Mécènes : Christophe • Marc • Sophie • Claire • Julien — Merci pour votre soutien !</div></div>
+    <div id="mecenesGoalBar" style="text-align:center;font-size:0.75rem;color:#4ade80;font-weight:700;margin-bottom:8px">🎯 Objectif Solidaire : <span id="mecenesCount">0</span> / 100 Mécènes (500 CHF)</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px"><a id="switchTetrisLink" href="#" class="act" style="text-decoration:none;text-align:center;padding:7px;font-size:0.8rem;border-color:#38bdf8;color:#38bdf8">🧱 Défi Blocs ↗</a><button class="act mode-active" style="padding:7px;font-size:0.8rem">🔐 Mastermind</button></div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px">
+      <button class="act" id="modeDailyBtn" style="border-color:#38bdf8;color:#38bdf8;padding:7px;font-size:0.78rem">📅 Défi du Jour</button>
+      <button class="act" id="modeFreeBtn" style="padding:7px;font-size:0.78rem">♾️ Entraînement</button>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px">
+      <button class="act mode-active" data-len="4" style="padding:5px;font-size:0.74rem">4 Ronds (Standard)</button>
+      <button class="act" data-len="5" style="padding:5px;font-size:0.74rem;color:#fbbf24">5 Ronds 🏅 (Mécène)</button>
+    </div>
+
+    <div class="challenge-tag" id="challengeTag">🎯 DÉFI D'UN AMI ACTIVÉ — BONNE CHANCE !</div>
+
+    <div class="legend">
+      <span><i class="dot ok"></i> Bien placé</span>
+      <span><i class="dot mid"></i> Mal placé</span>
+    </div>
+
+    <div id="banner" class="banner"></div>
+    <div class="board" id="board"></div>
+
+    <div class="current">
+      <span style="font-size:0.82rem;color:var(--muted)" id="tryTxt">Essai 1 / 10</span>
+      <div class="pegs" id="curPegs"></div>
+    </div>
+
+    <div class="buttons">
+      <button class="btn b1" data-tap="1">1</button>
+      <button class="btn b2" data-tap="2">2</button>
+      <button class="btn b3" data-tap="3">3</button>
+      <button class="btn b4" data-tap="4">4</button>
+    </div>
+
+    <div class="actions" style="grid-template-columns:repeat(4,1fr)">
+      <button class="act" id="micBtn" title="Dire le code (ex: 2314)">🎤 Voix</button>
+      <button class="act" id="delBtn">⌫ Effacer</button>
+      <button class="act go" id="goBtn" disabled>✔ Valider</button>
+      <button class="act" id="newBtn">↻ Rejouer</button>
+    </div>
+
+    <div class="viral-bar">
+      <button class="viral-btn insta-btn" id="instaBtn">📸 Story Insta</button>
+      <button class="viral-btn friend-btn" id="friendBtn">🎯 Défier un pote</button>
+      <button class="viral-btn" id="waBtn" style="background:#16a34a;color:#fff">💬 WhatsApp</button>
+      <button class="viral-btn" id="txtBtn" style="background:#1e293b;color:#e2e8f0;border:1px solid #334155">🏆 Top 30 (.txt)</button>
+      <button class="viral-btn" id="rulesBtn" style="background:#0f172a;color:#38bdf8;border:1px solid #1e3a8a">📜 Règles & Statut</button>
+      <button class="viral-btn" id="vipAiToggleBtn" style="display:none;grid-column:span 2;background:linear-gradient(90deg,#f59e0b,#d97706);color:#090d16">🧠 Activer / Masquer IA Solver (Mécène)</button>
+    </div>
+
+    <div style="margin-top:12px;padding-top:8px;border-top:1px solid #1e293b;display:flex;align-items:center;justify-content:center;gap:8px;font-size:0.7rem;color:#64748b">
+      <svg id="jpgSecretLogo" style="cursor:pointer" width="26" height="26" viewBox="0 0 64 64" fill="none" xmlns="http://w3.org">
+        <polygon points="32,3 59,18 59,46 32,61 5,46 5,18" fill="#0f172a" stroke="#fbbf24" stroke-width="3"/>
+        <text x="32" y="39" text-anchor="middle" fill="#38bdf8" font-family="sans-serif" font-weight="900" font-size="20">JPG</text>
+      </svg>
+      <span>Création originale & propriété exclusive <b>© 2026–2027 JPG</b> • Tous droits réservés</span>
+  
+
+    <div id="aiPanel" style="display:none;margin-top:12px;background:#090d16;border:1px solid #38bdf8;border-radius:12px;padding:10px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:0.78rem">
+        <span style="color:#38bdf8;font-weight:bold">🧠 IA SOLVER (Bayésien)</span>
+        
+        
+        
+        <button class="act" id="mecenesCsvBtn" style="padding:4px 8px;font-size:0.72rem;border-color:#fbbf24;color:#fbbf24">🏅 Mécènes (.txt)</button>
+        <span id="aiCount" style="color:#94a3b8">256 possibilité(s)</span>
+      </div>
+      <table style="width:100%;border-collapse:collapse;text-align:left;font-size:0.8rem">
+        <thead>
+          <tr style="border-bottom:1px solid #1e293b;color:#64748b;font-size:0.72rem">
+            <th style="padding:4px">Combinaison</th>
+            <th style="padding:4px">Proba</th>
+            <th style="padding:4px">Stratégie</th>
+          </tr>
+        </thead>
+        <tbody id="aiRows"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="modal" id="friendModal">
+    <div class="modal-box">
+      <h3 style="margin-top:0">🎯 Crée ton code secret</h3>
+      <p style="font-size:0.82rem;color:var(--muted)">Clique 4 couleurs pour générer ton lien de défi Instagram :</p>
+      <div class="pegs" id="customPegs" style="justify-content:center;margin:14px 0"></div>
+      <div class="buttons" style="margin-bottom:10px">
+        <button class="btn b1" style="height:46px" data-ctap="1">1</button>
+        <button class="btn b2" style="height:46px" data-ctap="2">2</button>
+        <button class="btn b3" style="height:46px" data-ctap="3">3</button>
+        <button class="btn b4" style="height:46px" data-ctap="4">4</button>
+      </div>
+      <input type="text" class="link-out" id="shareUrl" readonly placeholder="Choisis 4 chiffres...">
+      <div style="display:flex;gap:8px">
+        <button class="act go" style="flex:1" id="copyLinkBtn">📋 Copier le lien</button>
+        <button class="act" id="closeModalBtn">Fermer</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="vipModal">
+    <div class="modal-box" style="border-color:#f59e0b">
+      <h3 style="margin-top:0;color:#fbbf24">❤️ SOUTENIR LE DÉFI 180 KM</h3>
+      <p style="font-size:0.82rem;color:#cbd5e1;text-align:left;line-height:1.45">
+        Les <b>28 & 29 mai 2027</b>, Christophe court <b>180 km (7'000 m D+)</b> à travers les 7 districts fribourgeois pour :<br>
+        🔸 <b>AEMO</b> (Enfance et Maladies Orphelines)<br>
+        🔹 <b>SEP Fribourg</b> (Sclérose en plaques - Les Maillons)<br><br>
+        En faisant un don libre (dès 5 CHF) via notre plateforme solidaire sans frais fixes (<b>RaiseNow Free / TWINT</b>), tu débloques le <b>Pass Mécène</b> (Solveur IA + niveau 5 Ronds + ton Ticket Officiel) :
+      </p>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">
+        <a id="payLinkBtn" href="#" target="_blank" class="act go" style="text-decoration:none;background:#f59e0b;color:#090d16;padding:12px">💳 Faire un don (TWINT / Carte)</a>
+        <button class="act" id="simVipBtn" style="font-size:0.78rem;color:#38bdf8">🧪 Simuler le retour après don (?vip=1)</button>
+        <button class="act" id="closeVipBtn">Fermer</button>
+      </div>
+    </div>
+  </div>
+
+    <div class="modal" id="rulesModal">
+    <div class="modal-box" style="border-color:#38bdf8;text-align:left;max-height:85vh;overflow-y:auto">
+      <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:8px">
+        <svg width="36" height="36" viewBox="0 0 64 64" fill="none" xmlns="http://w3.org">
+          <polygon points="32,3 59,18 59,46 32,61 5,46 5,18" fill="#0f172a" stroke="#fbbf24" stroke-width="3"/>
+          <text x="32" y="39" text-anchor="middle" fill="#38bdf8" font-family="sans-serif" font-weight="900" font-size="20">JPG</text>
+        </svg>
+        <h3 style="margin:0;color:#38bdf8">📜 RÈGLEMENT, STATUT & AIDES</h3>
+      </div>
+      <p style="font-size:0.79rem;color:#cbd5e1;line-height:1.45">
+        <b>1. Règles & Flammes 🔥 :</b><br>
+        • Trouve la combinaison en 10 essais max (<span style="color:#22c55e">●</span> bien placé, <span style="color:#eab308">●</span> mal placé).<br>
+        • <b>Flammes 🔥 :</b> chaque victoire d'affilée ajoute +1 flamme. En cas d'échec au 10ᵉ essai, la série repart à 0.<br>
+        • <b>Saisie vocale 🎤 :</b> dis les chiffres (ex. <i>2 3 1 4</i>), la ligne est validée automatiquement !<br><br>
+        <b>2. Aides & Statut du Don :</b><br>
+        • Ce jeu est mis à disposition <b>uniquement pendant la durée du défi jusqu'à son arrivée le 29 mai 2027</b>.<br>
+        • Le soutien financier (dès 5 CHF) constitue un <b>don libre direct aux associations</b> et <b>non l'achat d'une licence illimitée du jeu</b>. En remerciement, il débloque l'IA Solver et le mode 5 Ronds.<br><br>
+        <b>3. Associations Bénéficiaires (100 % des dons) :</b><br>
+        • <b>AEMO</b> — Enfance et Maladies Orphelines (Monthey & section Fribourg).<br>
+        • <b>SEP Fribourg — Les Maillons</b> (Société suisse de la sclérose en plaques).<br><br>
+        <b>4. Propriété Intellectuelle :</b><br>
+        • Concept, architecture, graphismes et code source créés et détenus exclusivement par <b>JPG (© 2026–2027)</b>. Toute copie, extraction ou réutilisation sans autorisation écrite est interdite.
+      </p>
+      <button class="act go" style="width:100%;margin-top:8px" id="closeRulesBtn">J'ai compris</button>
+    </div>
+  </div>
+
+  <div class="modal" id="sponsorFlashModal">
+    <div class="modal-box sponsor-card" id="spCardBox" style="border-color:#fbbf24;background:radial-gradient(circle at top,#1e293b,#090d16)">
+      <div id="spTier" style="font-size:0.75rem;font-weight:800;color:#fbbf24;letter-spacing:1px;margin-bottom:6px">🥇 PARTENAIRE OR</div>
+      <div style="font-size:2.4rem;margin-bottom:6px">🤝</div>
+      <h2 id="spName" style="margin:4px 0;color:#f8fafc;font-size:1.35rem">JPF Construction</h2>
+      <p id="spSlogan" style="font-size:0.82rem;color:#94a3b8;margin-bottom:14px">Partenaire officiel du Défi Solidaire 180 km</p>
+      <div style="width:100%;height:5px;background:#1e293b;border-radius:99px;overflow:hidden">
+        <div id="spProgress" style="width:100%;height:100%;background:#fbbf24"></div>
+      </div>
+      <div style="font-size:0.7rem;color:#64748b;margin-top:6px">Merci à nos sponsors Or, Argent & Bronze (flash 4s)</div>
+    </div>
+  </div>
+
+    <div class="modal" id="storyModal">
+    <div class="modal-box" style="border-color:#ec4899;max-width:390px;max-height:92vh;overflow-y:auto">
+      <h3 style="margin:0 0 6px;color:#f472b6">📸 TA STORY INSTAGRAM</h3>
+      <p style="font-size:0.76rem;color:#cbd5e1;margin:0 0 8px">Fais une <b>capture d'écran</b> ou télécharge l'image, puis colle le lien actif ci-dessous dans le sticker <b>« Lien »</b> d'Instagram :</p>
+      <img id="storyPreviewImg" src="" alt="Aperçu Story" style="width:100%;max-height:360px;object-fit:contain;border-radius:12px;border:1px solid #334155;margin-bottom:8px">
+      <input type="text" class="link-out" id="storyActiveLink" readonly style="margin:4px 0 8px;color:#4ade80;font-weight:bold">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+        <button class="act go" id="copyStoryLinkBtn">📋 Copier le lien</button>
+        <a id="downloadStoryFileBtn" download="defi_fribourg_story.png" class="act" style="text-decoration:none;border-color:#ec4899;color:#f472b6">⬇️ Sauver image</a>
+      </div>
+      <button class="act" style="width:100%;margin-top:8px" id="closeStoryModalBtn">Fermer</button>
+    </div>
+  </div>
+
+  <canvas id="storyCanvas" width="1080" height="1920" style="display:none"></canvas>
+  <script type="module" src="./js/game.js"></script>
+</body>
+</html>
