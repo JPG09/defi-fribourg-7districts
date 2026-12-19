@@ -338,4 +338,4 @@ CloudSync.pull().then(data => {
 
 newGame(false);
 
-document.getElementById('switchTetrisLink').href = 'https://tetris-fribourg-7districts.' + 'netlify.app';
+document.getElementById('switchTetrisLink').href = 'https://jpg09.' + 'github.io/tetris-fribourg-7districts/';
