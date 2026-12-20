@@ -154,7 +154,7 @@ export const ViralShare = {
     list.forEach((name, i) => { txt += `${i + 1}. 🏅 ${name}\n`; });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([txt], { type: 'text/plain;charset=utf-8;' }));
-    a.download = 'liste_mecenes_tirage_25mai.txt';
+    a.download = 'liste_mecenes_defi_7districts.txt';
     a.click();
   }
 };

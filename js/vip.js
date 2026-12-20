@@ -27,8 +27,7 @@ export const VIPManager = (() => {
   }
 
   function getPaymentUrl() {
-    // Remplace par ton lien exact RaiseNow Free / Stripe TWINT dès qu'il est créé
-    return 'https://raisenow.io';
+    return 'https://aemo.ch';
   }
 
   return { checkActivation, isVIP, getPaymentUrl, getOrCreateTicket };

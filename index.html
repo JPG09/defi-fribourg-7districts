@@ -124,23 +124,29 @@
   </div>
 
   <div class="modal" id="vipModal">
-    <div class="modal-box" style="border-color:#f59e0b">
+    <div class="modal-box" style="border-color:#f59e0b;max-height:90vh;overflow-y:auto">
       <h3 style="margin-top:0;color:#fbbf24">❤️ SOUTENIR LE DÉFI 180 KM</h3>
-      <p style="font-size:0.82rem;color:#cbd5e1;text-align:left;line-height:1.45">
-        Les <b>28 & 29 mai 2027</b>, Christophe court <b>180 km (7'000 m D+)</b> à travers les 7 districts fribourgeois pour :<br>
+      <p style="font-size:0.8rem;color:#cbd5e1;text-align:left;line-height:1.45;margin-bottom:8px">
+        Les <b>28 & 29 mai 2027</b>, Christophe court <b>180 km (7'000 m D+)</b> à travers les 7 districts fribourgeois.
+        <b>100 % des dons</b> sont reversés et partagés 50/50 par l'<b>AEMO</b> entre :<br>
         🔸 <b>AEMO</b> (Enfance et Maladies Orphelines)<br>
-        🔹 <b>SEP Fribourg</b> (Sclérose en plaques - Les Maillons)<br><br>
-        En faisant un don libre (dès 5 CHF) via notre plateforme solidaire sans frais fixes (<b>RaiseNow Free / TWINT</b>), tu débloques le <b>Pass Mécène</b> (Solveur IA + niveau 5 Ronds + ton Ticket Officiel) :
+        🔹 <b>SEP Fribourg</b> (Sclérose en plaques — Les Maillons)<br><br>
+        Fais un don libre (dès <b>5 CHF</b>) via le QR TWINT officiel de l'AEMO ci-dessous (sur mobile : fais une capture d'écran puis importe-la dans TWINT) pour débloquer ton <b>Pass Mécène</b> (Solveur IA + mode 5 Ronds) :
       </p>
-      <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">
-        <a id="payLinkBtn" href="#" target="_blank" class="act go" style="text-decoration:none;background:#f59e0b;color:#090d16;padding:12px">💳 Faire un don (TWINT / Carte)</a>
-        <button class="act" id="simVipBtn" style="font-size:0.78rem;color:#38bdf8">🧪 Simuler le retour après don (?vip=1)</button>
+      <img src="./assets/twint_aemo.png" alt="QR Code TWINT AEMO" style="width:100%;max-width:340px;border-radius:10px;border:1px solid #475569;margin:4px auto;display:block;background:#000">
+      <div style="font-size:0.74rem;color:#94a3b8;background:#0f172a;padding:6px 8px;border-radius:8px;margin-top:6px;text-align:left">
+        🏦 <b>Virement IBAN AEMO :</b> CH05 0900 0000 1776 7495 6<br>
+        📝 <b>Communication :</b> Défi 7 Districts 180km
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px">
+        <button class="act go" id="simVipBtn" style="background:#f59e0b;color:#090d16;padding:12px;font-weight:800">✅ J'ai fait mon don (5 CHF) — Activer le Pass Mécène</button>
+        <a id="payLinkBtn" href="https://aemo.ch" target="_blank" class="act" style="text-decoration:none;font-size:0.76rem;color:#38bdf8">🌐 Ouvrir la page officielle de don AEMO ↗</a>
         <button class="act" id="closeVipBtn">Fermer</button>
       </div>
     </div>
   </div>
 
-    <div class="modal" id="rulesModal">
+  <div class="modal" id="rulesModal">
     <div class="modal-box" style="border-color:#38bdf8;text-align:left;max-height:85vh;overflow-y:auto">
       <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:8px">
         <svg width="36" height="36" viewBox="0 0 64 64" fill="none" xmlns="http://w3.org">
