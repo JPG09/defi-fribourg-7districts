@@ -260,9 +260,8 @@ document.getElementById('closeVipBtn').addEventListener('click', () => document.
 document.getElementById('simVipBtn').addEventListener('click', () => {
   const val = (document.getElementById('vipCodeInput')?.value || '').trim().toUpperCase();
   if (val === 'DEFI27') {
-    VIPManager.unlockVIP();
-    const n = prompt('🏅 Pass Mécène activé ! Entre ton pseudo officiel :', localStorage.getItem('cm_pseudo') || '');
-    if (n && n.trim()) localStorage.setItem('cm_pseudo', n.trim().slice(0, 16));
+    const n = prompt('🏅 Pass Mécène activé ! Entre ton pseudo officiel :', '');
+    if (n && n.trim()) { const clean = n.trim().slice(0, 16); localStorage.setItem('cm_pseudo', clean); VIPManager.unlockVIP(clean); } else { alert('Un pseudo officiel est requis pour enregistrer le Pass Mécène.'); return; }
     window.location.reload();
   } else {
     alert('❌ Code Mécène invalide.\nEffectue ton don de 5 CHF via TWINT ou PayPal puis saisis ton code secret !');
@@ -325,7 +324,7 @@ document.getElementById('jpgSecretLogo')?.addEventListener('click', () => {
   if (jpgTaps >= 3) {
     jpgTaps = 0;
     const code = prompt('🔐 Accès Créateur :');
-    if (code && SecurityVault.verifyTrigger(code.trim())) { VIPManager.unlockVIP();
+    if (code && SecurityVault.verifyTrigger(code.trim())) { VIPManager.unlockTempCreator();
       aiVisible = !aiVisible;
       document.getElementById('aiPanel').style.display = aiVisible ? 'block' : 'none';
       refreshAI();
