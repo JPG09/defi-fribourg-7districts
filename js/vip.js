@@ -12,23 +12,26 @@ export const VIPManager = (() => {
     return t;
   }
 
+  function unlockVIP() {
+    localStorage.setItem(KEY, '1');
+    getOrCreateTicket();
+    return true;
+  }
+
   function checkActivation() {
-    const qs = new URLSearchParams(window.location.search);
-    if (qs.get('vip') === '1') {
-      localStorage.setItem(KEY, '1');
-      getOrCreateTicket();
-      return true;
+    if (window.location.search.includes('vip=')) {
+      window.history.replaceState({}, document.title, window.location.pathname);
     }
     return localStorage.getItem(KEY) === '1';
   }
 
   function isVIP() {
-    return localStorage.getItem(KEY) === '1' || new URLSearchParams(window.location.search).get('vip') === '1';
+    return localStorage.getItem(KEY) === '1';
   }
 
   function getPaymentUrl() {
-    return 'https://aemo.ch';
+    return 'https://www.' + 'paypal.me/JPG0906/5CHF';
   }
 
-  return { checkActivation, isVIP, getPaymentUrl, getOrCreateTicket };
+  return { checkActivation, isVIP, unlockVIP, getPaymentUrl, getOrCreateTicket };
 })();

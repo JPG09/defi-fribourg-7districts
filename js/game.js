@@ -11,7 +11,7 @@ import { GameUI } from './ui.js';
 
 let cur = [], history = [], tries = 0, over = false, startTime = 0, timerInt = null, elapsed = '0.0';
 let streak = Number(localStorage.getItem('cm_streak') || 0);
-let pseudo = localStorage.getItem('cm_pseudo') || 'Coureur';
+let pseudo = VIPManager.isVIP() ? (localStorage.getItem('cm_pseudo') || 'Mécène') : 'Coureur';
 let customCode = [], cheatBuffer = '', aiVisible = false, isDaily = true;
 let activeDuel = null, lastDuelUrl = '', deferredPrompt = null, codeLen = 4;
 
@@ -260,9 +260,12 @@ document.getElementById('closeVipBtn').addEventListener('click', () => document.
 document.getElementById('simVipBtn').addEventListener('click', () => {
   const val = (document.getElementById('vipCodeInput')?.value || '').trim().toUpperCase();
   if (val === 'DEFI27') {
-    window.location.href = window.location.pathname + '?vip=1';
+    VIPManager.unlockVIP();
+    const n = prompt('🏅 Pass Mécène activé ! Entre ton pseudo officiel :', localStorage.getItem('cm_pseudo') || '');
+    if (n && n.trim()) localStorage.setItem('cm_pseudo', n.trim().slice(0, 16));
+    window.location.reload();
   } else {
-    alert('❌ Code Mécène invalide.\nEffectue ton don de 5 CHF via TWINT (AEMO) puis demande ton code secret pour débloquer le Pass Mécène !');
+    alert('❌ Code Mécène invalide.\nEffectue ton don de 5 CHF via TWINT ou PayPal puis saisis ton code secret !');
   }
 });
 vipAiBtn.addEventListener('click', () => { aiVisible = !aiVisible; document.getElementById('aiPanel').style.display = aiVisible ? 'block' : 'none'; refreshAI(); });
@@ -322,7 +325,7 @@ document.getElementById('jpgSecretLogo')?.addEventListener('click', () => {
   if (jpgTaps >= 3) {
     jpgTaps = 0;
     const code = prompt('🔐 Accès Créateur :');
-    if (code && SecurityVault.verifyTrigger(code.trim())) {
+    if (code && SecurityVault.verifyTrigger(code.trim())) { VIPManager.unlockVIP();
       aiVisible = !aiVisible;
       document.getElementById('aiPanel').style.display = aiVisible ? 'block' : 'none';
       refreshAI();
