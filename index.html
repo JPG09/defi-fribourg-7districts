@@ -124,60 +124,41 @@
   </div>
 
   <div class="modal" id="vipModal">
-    <div class="modal-box" style="border-color:#f59e0b;max-height:92vh;overflow-y:auto">
-      <h3 style="margin-top:0;color:#fbbf24">❤️ SOUTENIR LE DÉFI 180 KM</h3>
-      <p style="font-size:0.78rem;color:#cbd5e1;text-align:left;line-height:1.42;margin-bottom:8px">Les <b>28 & 29 mai 2027</b>, Christophe court <b>180 km (7'000 m D+)</b> à travers les 7 districts fribourgeois. <b>100 % des dons</b> sont reversés et partagés 50/50 par l'<b>AEMO</b> entre <b>AEMO</b> & <b>SEP Fribourg — Les Maillons</b>.<br><br><b>1.</b> Fais un don libre (dès <b>5 CHF</b>) via <b>TWINT</b>, <b>PayPal</b> ou <b>IBAN</b>.<br><b>2.</b> Saisis ton <b>Code Mécène</b> pour personnaliser ton pseudo et débloquer l'<b>IA Solver</b> + <b>5 Ronds</b> :</p>
-      <img src="./assets/twint_aemo.png" alt="QR Code TWINT AEMO" style="width:100%;max-width:300px;border-radius:10px;border:1px solid #475569;margin:4px auto;display:block;background:#000">
-      <a id="payLinkBtn" href="https://www.paypal.me/JPG0906" target="_blank" class="act go" style="display:block;text-decoration:none;background:#0070ba;color:#fff;padding:10px;margin-top:8px;font-weight:800;border-radius:10px">🅿️ Don libre avec PayPal (dès 5 CHF)</a>
-      <div style="font-size:0.72rem;color:#94a3b8;background:#0f172a;padding:6px 8px;border-radius:8px;margin-top:6px;text-align:left">
-        🏦 <b>IBAN AEMO :</b> CH05 0900 0000 1776 7495 6<br>
-        📝 <b>Communication :</b> Défi 7 Districts 180km
-      </div>
-      <div style="display:flex;gap:6px;margin-top:10px">
-        <input type="text" id="vipCodeInput" placeholder="Code Mécène..." maxlength="15" style="flex:1;padding:10px;border-radius:8px;border:1px solid #f59e0b;background:#090d16;color:#f8fafc;font-weight:700;text-align:center;text-transform:uppercase">
-        <button class="act go" id="simVipBtn" style="background:#f59e0b;color:#090d16;padding:10px 14px;font-weight:800">🔑 Activer</button>
-      </div>
-      <button class="act" id="closeVipBtn" style="width:100%;margin-top:8px">Fermer</button>
-    </div>
-  </div>
-
-  <div class="modal" id="rulesModal">
-    <div class="modal-box" style="border-color:#38bdf8;text-align:left;max-height:85vh;overflow-y:auto">
-      <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:8px">
-        <svg width="36" height="36" viewBox="0 0 64 64" fill="none" xmlns="http://w3.org">
-          <polygon points="32,3 59,18 59,46 32,61 5,46 5,18" fill="#0f172a" stroke="#fbbf24" stroke-width="3"/>
-          <text x="32" y="39" text-anchor="middle" fill="#38bdf8" font-family="sans-serif" font-weight="900" font-size="20">JPG</text>
-        </svg>
-        <h3 style="margin:0;color:#38bdf8">📜 RÈGLEMENT, STATUT & AIDES</h3>
-      </div>
-      <p style="font-size:0.79rem;color:#cbd5e1;line-height:1.45">
-        <b>1. Règles & Flammes 🔥 :</b><br>
-        • Trouve la combinaison en 10 essais max (<span style="color:#22c55e">●</span> bien placé, <span style="color:#eab308">●</span> mal placé).<br>
-        • <b>Flammes 🔥 :</b> chaque victoire d'affilée ajoute +1 flamme. En cas d'échec au 10ᵉ essai, la série repart à 0.<br>
-        • <b>Saisie vocale 🎤 :</b> dis les chiffres (ex. <i>2 3 1 4</i>), la ligne est validée automatiquement !<br><br>
-        <b>2. Aides & Statut du Don :</b><br>
-        • Ce jeu est mis à disposition <b>uniquement pendant la durée du défi jusqu'à son arrivée le 29 mai 2027</b>.<br>
-        • Le soutien financier (dès 5 CHF) constitue un <b>don libre direct aux associations</b> et <b>non l'achat d'une licence illimitée du jeu</b>. En remerciement, il débloque l'IA Solver et le mode 5 Ronds.<br><br>
-        <b>3. Associations Bénéficiaires (100 % des dons) :</b><br>
-        • <b>AEMO</b> — Enfance et Maladies Orphelines (Monthey & section Fribourg).<br>
-        • <b>SEP Fribourg — Les Maillons</b> (Société suisse de la sclérose en plaques).<br><br>
-        <b>4. Propriété Intellectuelle :</b><br>
-        • Concept, architecture, graphismes et code source créés et détenus exclusivement par <b>JPG (© 2026–2027)</b>. Toute copie, extraction ou réutilisation sans autorisation écrite est interdite.
+    <div class="modal-box" style="border-color:#f59e0b;max-height:92vh;overflow-y:auto;text-align:left">
+      <h3 style="margin-top:0;color:#fbbf24;text-align:center">❤️ SOUTENIR LE DÉFI 180 KM</h3>
+      <p style="font-size:0.76rem;color:#cbd5e1;line-height:1.4;margin-bottom:8px">
+        Les <b>28 & 29 mai 2027</b>, Christophe court <b>180 km (7'000 m D+)</b> à travers les 7 districts fribourgeois. <b>100 % des dons</b> sont reversés par l'<b>AEMO</b> (50/50 entre <b>AEMO</b> & <b>SEP Fribourg — Les Maillons</b>).
       </p>
-      <button class="act go" style="width:100%;margin-top:8px" id="closeRulesBtn">J'ai compris</button>
-    </div>
-  </div>
 
-  <div class="modal" id="sponsorFlashModal">
-    <div class="modal-box sponsor-card" id="spCardBox" style="border-color:#fbbf24;background:radial-gradient(circle at top,#1e293b,#090d16)">
-      <div id="spTier" style="font-size:0.75rem;font-weight:800;color:#fbbf24;letter-spacing:1px;margin-bottom:6px">🥇 PARTENAIRE OR</div>
-      <div style="font-size:2.4rem;margin-bottom:6px">🤝</div>
-      <h2 id="spName" style="margin:4px 0;color:#f8fafc;font-size:1.35rem">JPF Construction</h2>
-      <p id="spSlogan" style="font-size:0.82rem;color:#94a3b8;margin-bottom:14px">Partenaire officiel du Défi Solidaire 180 km</p>
-      <div style="width:100%;height:5px;background:#1e293b;border-radius:99px;overflow:hidden">
-        <div id="spProgress" style="width:100%;height:100%;background:#fbbf24"></div>
+      <div style="background:#0f172a;border:1px solid #334155;border-radius:10px;padding:8px;margin-bottom:8px">
+        <div style="font-size:0.75rem;font-weight:800;color:#38bdf8;margin-bottom:4px">📱 ÉTAPE 1 : FAIRE UN DON (dès 5 CHF)</div>
+        <img src="./assets/twint_aemo.png" alt="QR Code TWINT AEMO" style="width:100%;max-width:210px;border-radius:8px;border:1px solid #475569;margin:4px auto;display:block;background:#fff">
+        <a href="./assets/twint_aemo.png" download="QR_TWINT_AEMO_Defi180km.png" class="act" style="display:block;text-align:center;text-decoration:none;font-size:0.72rem;padding:6px;margin-top:6px;border-color:#38bdf8;color:#38bdf8">⬇️ Enregistrer le QR Code TWINT</a>
+        <div style="font-size:0.69rem;color:#94a3b8;line-height:1.35;margin-top:6px">
+          💡 <b>Sur 1 seul natel :</b><br>
+          • <b>Android :</b> Appuie longuement sur le bouton Accueil (Google Lens / Entourer pour chercher) et touche le QR Code.<br>
+          • <b>iPhone :</b> Maintiens ton doigt sur l'image du QR Code → <i>Ouvrir dans TWINT</i>.<br>
+          • <b>Autre option :</b> Enregistre l'image ci-dessus, ouvre <b>TWINT</b> → <i>Scanner</i> → icône <i>Galerie</i> en bas à droite.
+        </div>
+        <a id="payLinkBtn" href="https://paypal.me" target="_blank" class="act go" style="display:block;text-align:center;text-decoration:none;background:#0070ba;color:#fff;padding:8px;margin-top:8px;font-size:0.76rem;font-weight:800;border-radius:8px">🅿️ Don libre via PayPal (dès 5 CHF)</a>
+        <div style="font-size:0.68rem;color:#94a3b8;margin-top:6px">
+          🏦 <b>IBAN AEMO :</b> CH05 0900 0000 1776 7495 6 (Mention : <i>Défi 7 Districts</i>)
+        </div>
       </div>
-      <div style="font-size:0.7rem;color:#64748b;margin-top:6px">Merci à nos sponsors Or, Argent & Bronze (flash 4s)</div>
+
+      <div style="background:#0f172a;border:1px solid #f59e0b;border-radius:10px;padding:8px;margin-bottom:8px">
+        <div style="font-size:0.75rem;font-weight:800;color:#fbbf24;margin-bottom:4px">🔑 ÉTAPE 2 : RECEVOIR & ACTIVER TON CODE UNIQUE</div>
+        <p style="font-size:0.7rem;color:#cbd5e1;margin:0 0 6px;line-height:1.35">
+          Fais une <b>capture d'écran</b> de ton don et envoie-la en message privé sur Instagram pour recevoir ton <b>Code Personnel unique</b> :
+        </p>
+        <a id="instaDmCodeBtn" href="https://instagram.com" target="_blank" class="act" style="display:block;text-align:center;text-decoration:none;background:linear-gradient(90deg,#ec4899,#8b5cf6);color:#fff;border:none;padding:8px;font-size:0.75rem;font-weight:800;border-radius:8px;margin-bottom:8px">📸 Envoyer ma capture sur Instagram</a>
+        <div style="display:flex;gap:6px">
+          <input type="text" id="vipCodeInput" placeholder="Ex: FR27-XXXX" maxlength="15" style="flex:1;padding:9px;border-radius:8px;border:1px solid #f59e0b;background:#090d16;color:#f8fafc;font-weight:700;text-align:center;text-transform:uppercase">
+          <button class="act go" id="simVipBtn" style="background:#f59e0b;color:#090d16;padding:9px 12px;font-weight:800">🔑 Activer</button>
+        </div>
+      </div>
+
+      <button class="act" id="closeVipBtn" style="width:100%">Fermer</button>
     </div>
   </div>
 
