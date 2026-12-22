@@ -1,0 +1,29 @@
+name: Generation Visuels Instagram Quotidiens
+
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-slides:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Installer Pillow
+        run: pip install pillow
+      - name: Générer les visuels depuis Google Sheets
+        run: python insta_bot/generate_slides.py
+      - name: Enregistrer les images sur GitHub Pages
+        run: |
+          git config user.name "Defi7DistrictsBot"
+          git config user.email "bot@https://github.com"
+          git add insta_output/*.png
+          git commit -m "Mise a jour quotidienne visuels Instagram" || exit 0
+          git push
