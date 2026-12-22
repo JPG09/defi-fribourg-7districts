@@ -160,9 +160,48 @@
 
       <button class="act" id="closeVipBtn" style="width:100%">Fermer</button>
     </div>
+
+  <div class="modal" id="rulesModal">
+    <div class="modal-box" style="border-color:#38bdf8;text-align:left;max-height:85vh;overflow-y:auto">
+      <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:8px">
+        <svg width="36" height="36" viewBox="0 0 64 64" fill="none">
+          <polygon points="32,3 59,18 59,46 32,61 5,46 5,18" fill="#0f172a" stroke="#fbbf24" stroke-width="3"/>
+          <text x="32" y="39" text-anchor="middle" fill="#38bdf8" font-family="sans-serif" font-weight="900" font-size="20">JPG</text>
+        </svg>
+        <h3 style="margin:0;color:#38bdf8">📜 RÈGLEMENT, STATUT & AIDES</h3>
+      </div>
+      <p style="font-size:0.79rem;color:#cbd5e1;line-height:1.45">
+        <b>1. Règles & Flammes 🔥 :</b><br>
+        • Trouve la combinaison en 10 essais max (<span style="color:#22c55e">●</span> bien placé, <span style="color:#eab308">●</span> mal placé).<br>
+        • <b>Flammes 🔥 :</b> chaque victoire d'affilée ajoute +1 flamme. En cas d'échec au 10ᵉ essai, la série repart à 0.<br>
+        • <b>Saisie vocale 🎤 :</b> dis les chiffres (ex. <i>2 3 1 4</i>), la ligne est validée automatiquement !<br><br>
+        <b>2. Aides & Statut du Don :</b><br>
+        • Ce jeu est mis à disposition <b>uniquement pendant la durée du défi jusqu'à son arrivée le 29 mai 2027</b>.<br>
+        • Le soutien financier (dès 5 CHF) constitue un <b>don libre direct aux associations</b> et <b>non l'achat d'une licence illimitée du jeu</b>. En remerciement, il débloque l'IA Solver et le mode 5 Ronds.<br><br>
+        <b>3. Associations Bénéficiaires (100 % des dons) :</b><br>
+        • <b>AEMO</b> — Enfance et Maladies Orphelines (Monthey & section Fribourg).<br>
+        • <b>SEP Fribourg — Les Maillons</b> (Société suisse de la sclérose en plaques).<br><br>
+        <b>4. Propriété Intellectuelle :</b><br>
+        • Concept, architecture, graphismes et code source créés et détenus exclusivement par <b>JPG (© 2026–2027)</b>. Toute copie, extraction ou réutilisation sans autorisation écrite est interdite.
+      </p>
+      <button class="act go" style="width:100%;margin-top:8px" id="closeRulesBtn">J'ai compris</button>
+    </div>
   </div>
 
-    <div class="modal" id="storyModal">
+  <div class="modal" id="sponsorFlashModal">
+    <div class="modal-box sponsor-card" id="spCardBox" style="border-color:#fbbf24;background:radial-gradient(circle at top,#1e293b,#090d16)">
+      <div id="spTier" style="font-size:0.75rem;font-weight:800;color:#fbbf24;letter-spacing:1px;margin-bottom:6px">🥇 PARTENAIRE OR</div>
+      <div style="font-size:2.4rem;margin-bottom:6px">🤝</div>
+      <h2 id="spName" style="margin:4px 0;color:#f8fafc;font-size:1.35rem">JPF Construction</h2>
+      <p id="spSlogan" style="font-size:0.82rem;color:#94a3b8;margin-bottom:14px">Partenaire officiel du Défi Solidaire 180 km</p>
+      <div style="width:100%;height:5px;background:#1e293b;border-radius:99px;overflow:hidden">
+        <div id="spProgress" style="width:100%;height:100%;background:#fbbf24"></div>
+      </div>
+      <div style="font-size:0.7rem;color:#64748b;margin-top:6px">Merci à nos sponsors Or, Argent & Bronze (flash 4s)</div>
+    </div>
+  </div>
+
+  <div class="modal" id="storyModal">
     <div class="modal-box" style="border-color:#ec4899;max-width:390px;max-height:92vh;overflow-y:auto">
       <h3 style="margin:0 0 6px;color:#f472b6">📸 TA STORY INSTAGRAM</h3>
       <p style="font-size:0.76rem;color:#cbd5e1;margin:0 0 8px">Fais une <b>capture d'écran</b> ou télécharge l'image, puis colle le lien actif ci-dessous dans le sticker <b>« Lien »</b> d'Instagram :</p>
