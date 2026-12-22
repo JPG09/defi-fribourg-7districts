@@ -52,7 +52,7 @@ export const VIPManager = (() => {
   }
 
   function getPaymentUrl() {
-    return 'https://www.' + 'paypal.me/JPG0906/5CHF';
+    return 'https://www.' + 'paypal.me/JPG0906';
   }
 
   return { checkActivation, isVIP, unlockVIP, unlockTempCreator, resetVIP, getPaymentUrl, getOrCreateTicket };
