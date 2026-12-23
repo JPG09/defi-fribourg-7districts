@@ -27,7 +27,7 @@ export const VIPManager = (() => {
     if (!code || !cleanPseudo) return { ok: false, error: "Code et pseudo requis." };
     try {
       const url = `${SCRIPT_URL}?action=verify_code&code=${encodeURIComponent(code)}&pseudo=${encodeURIComponent(cleanPseudo)}&_t=${Date.now()}`;
-      const res = await fetch(url, { method: "GET", redirect: "follow", cache: "no-store" });
+      const res = await fetch(url, { method: "GET", redirect: "follow" });
       const data = JSON.parse(await res.text());
       if (data && data.ok) {
         persistVIPState(cleanPseudo, data.ticket || code);
