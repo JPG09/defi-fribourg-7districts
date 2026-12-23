@@ -3,7 +3,7 @@ export const VIPManager = (() => {
   const OWNER_KEY = "cm_vip_owner_pseudo_v1";
   const TICKET_KEY = "cm_vip_ticket_v1";
   const PSEUDO_KEY = "cm_pseudo";
-  const SCRIPT_URL = "https://google.com";
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwcfeuxwUvC_PXWjthu3Ah5notKxDpetwY3Brhj1qBYkhoCPq_PBUQi4cWRCylAoE3RPA/exec";
   let tempSessionVIP = false;
 
   function getOrCreateTicket() {
@@ -80,7 +80,7 @@ export const VIPManager = (() => {
     return `${baseUrl}${baseUrl.includes("?") ? "&" : "?"}vip_p=${p}&vip_t=${t}`;
   }
 
-  function getPaymentUrl() { return "https://paypal.me"; }
+  function getPaymentUrl() { return "https://www.paypal.me/JPG0906"; }
 
   return { checkActivation, isVIP, unlockVIP, verifyAndUnlock, unlockTempCreator, resetVIP, getPaymentUrl, getOrCreateTicket, buildSyncUrl };
 })();
