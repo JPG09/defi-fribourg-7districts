@@ -2,7 +2,7 @@ import { SecurityVault } from './security.js';
 import { AudioFX } from './audio.js';
 import { ViralShare } from './viral.js';
 import { AISolver } from './ai_solver.js';
-import { VIPManager } from './vip.js?v=12';
+import { VIPManager } from './vip.js?v=13';
 import { DistrictsManager } from './districts.js';
 import { SponsorsManager } from './sponsors.js';
 import { CloudSync } from './cloud.js';

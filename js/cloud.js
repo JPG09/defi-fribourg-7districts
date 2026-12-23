@@ -1,5 +1,5 @@
 export const CloudSync = (() => {
-  const URL = 'https://script.google.com/macros/s/AKfycbwcfeuxwUvC_PXWjthu3Ah5notKxDpetwY3Brhj1qBYkhoCPq_PBUQi4cWRCylAoE3RPA/exec';
+  const URL = 'https://google.com';
   let cache = { scores: [], mecenes: [] };
 
   async function pull() {
