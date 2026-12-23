@@ -4,7 +4,7 @@ import urllib.request
 from datetime import datetime, date
 from PIL import Image, ImageDraw, ImageFont
 
-SHEET_URL = "https://google.com"
+SHEET_URL = "https://script.google.com/macros/s/AKfycbyaYIpEncC32SXo-ko6ecZCR5vcWi1iGBUSomi7Mg3wueAICDugz9kiQYi8DxDnFksqUg/exec"
 TARGET_DATE = date(2027, 5, 28)
 OUT_DIR = "insta_output"
 os.makedirs(OUT_DIR, exist_ok=True)
