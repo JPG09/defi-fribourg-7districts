@@ -2,7 +2,7 @@ import { SecurityVault } from './security.js';
 import { AudioFX } from './audio.js';
 import { ViralShare } from './viral.js';
 import { AISolver } from './ai_solver.js';
-import { VIPManager } from './vip.js?v=7';
+import { VIPManager } from './vip.js?v=8';
 import { DistrictsManager } from './districts.js';
 import { SponsorsManager } from './sponsors.js';
 import { CloudSync } from './cloud.js';
@@ -360,4 +360,4 @@ CloudSync.pull().then(data => {
 
 newGame(false);
 
-const tbL = document.getElementById('switchTetrisLink'); if (tbL) { const u = 'https://github.io; tbL.href = VIPManager.buildSyncUrl(u); tbL.addEventListener('click', () => { tbL.href = VIPManager.buildSyncUrl(u); }); }
+document.getElementById('switchTetrisLink').href = 'https://jpg09.' + 'github.io/tetris-fribourg-7districts/';
