@@ -22,7 +22,7 @@ export const VIPManager = (() => {
   }
 
   async function verifyAndUnlock(rawCode, ownerPseudo) {
-    const code = String(rawCode || "").trim().toUpperCase();
+    const code = String(rawCode || "").replace(/[\u2010-\u2015\u2212]/g, "-").replace(/\s+/g, "").toUpperCase();
     const cleanPseudo = String(ownerPseudo || "").trim().slice(0, 16);
     if (!code || !cleanPseudo) return { ok: false, error: "Code et pseudo requis." };
     try {
@@ -33,7 +33,7 @@ export const VIPManager = (() => {
         persistVIPState(cleanPseudo, data.ticket || code);
         return { ok: true, ticket: data.ticket || code };
       }
-      return { ok: false, error: (data && data.error) || "Code invalide ou déjà utilisé." };
+      return { ok: false, error: (data && data.error) || `Réponse serveur (${text.slice(0, 80)})` };
     } catch {
       return { ok: false, error: "Problème de connexion au serveur. Vérifie Internet et réessaie." };
     }
