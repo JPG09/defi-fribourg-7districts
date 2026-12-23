@@ -3,7 +3,7 @@ export const VIPManager = (() => {
   const OWNER_KEY = "cm_vip_owner_pseudo_v1";
   const TICKET_KEY = "cm_vip_ticket_v1";
   const PSEUDO_KEY = "cm_pseudo";
-  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwcfeuxwUvC_PXWjthu3Ah5notKxDpetwY3Brhj1qBYkhoCPq_PBUQi4cWRCylAoE3RPA/exec";
+  const SCRIPT_URL = "https://google.com";
   let tempSessionVIP = false;
 
   function getOrCreateTicket() {
@@ -21,22 +21,42 @@ export const VIPManager = (() => {
     return true;
   }
 
-  async function verifyAndUnlock(rawCode, ownerPseudo) {
+  function verifyAndUnlock(rawCode, ownerPseudo) {
     const code = String(rawCode || "").replace(/[\u2010-\u2015\u2212]/g, "-").replace(/\s+/g, "").toUpperCase();
     const cleanPseudo = String(ownerPseudo || "").trim().slice(0, 16);
-    if (!code || !cleanPseudo) return { ok: false, error: "Code et pseudo requis." };
-    try {
-      const url = `${SCRIPT_URL}?action=verify_code&code=${encodeURIComponent(code)}&pseudo=${encodeURIComponent(cleanPseudo)}&_t=${Date.now()}`;
-      const res = await fetch(url);
-      const data = JSON.parse(await res.text());
-      if (data && data.ok) {
-        persistVIPState(cleanPseudo, data.ticket || code);
-        return { ok: true, ticket: data.ticket || code };
-      }
-      return { ok: false, error: (data && data.error) || `Réponse serveur (${text.slice(0, 80)})` };
-    } catch {
-      return { ok: false, error: "Problème de connexion au serveur. Vérifie Internet et réessaie." };
-    }
+    if (!code || !cleanPseudo) return Promise.resolve({ ok: false, error: "Code et pseudo requis." });
+
+    return new Promise((resolve) => {
+      const cbName = "vip_cb_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
+      const script = document.createElement("script");
+      const timer = setTimeout(() => {
+        delete window[cbName];
+        script.remove();
+        resolve({ ok: false, error: "Délai dépassé. Vérifie ta connexion et réessaie." });
+      }, 12000);
+
+      window[cbName] = (data) => {
+        clearTimeout(timer);
+        delete window[cbName];
+        script.remove();
+        if (data && data.ok) {
+          persistVIPState(cleanPseudo, data.ticket || code);
+          resolve({ ok: true, ticket: data.ticket || code });
+        } else {
+          resolve({ ok: false, error: (data && data.error) || "Code invalide ou déjà utilisé." });
+        }
+      };
+
+      script.onerror = () => {
+        clearTimeout(timer);
+        delete window[cbName];
+        script.remove();
+        resolve({ ok: false, error: "Serveur inaccessible. Vérifie le déploiement Apps Script." });
+      };
+
+      script.src = `${SCRIPT_URL}?action=verify_code&code=${encodeURIComponent(code)}&pseudo=${encodeURIComponent(cleanPseudo)}&callback=${cbName}&_t=${Date.now()}`;
+      document.head.appendChild(script);
+    });
   }
 
   function unlockVIP(ownerPseudo = "", ticketCode = "") {
@@ -80,7 +100,7 @@ export const VIPManager = (() => {
     return `${baseUrl}${baseUrl.includes("?") ? "&" : "?"}vip_p=${p}&vip_t=${t}`;
   }
 
-  function getPaymentUrl() { return "https://www.paypal.me/JPG0906"; }
+  function getPaymentUrl() { return "https://paypal.me"; }
 
   return { checkActivation, isVIP, unlockVIP, verifyAndUnlock, unlockTempCreator, resetVIP, getPaymentUrl, getOrCreateTicket, buildSyncUrl };
 })();
