@@ -360,4 +360,4 @@ CloudSync.pull().then(data => {
 
 newGame(false);
 
-document.getElementById('switchTetrisLink').href = 'https://jpg09.' + 'github.io/tetris-fribourg-7districts/';
+document.getElementById('switchTetrisLink').href = VIPManager.buildSyncUrl('https://jpg09.' + 'github.io/tetris-fribourg-7districts/');
