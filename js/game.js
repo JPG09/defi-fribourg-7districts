@@ -2,7 +2,7 @@ import { SecurityVault } from './security.js';
 import { AudioFX } from './audio.js';
 import { ViralShare } from './viral.js';
 import { AISolver } from './ai_solver.js';
-import { VIPManager } from './vip.js?v=14';
+import { VIPManager } from './vip.js?v=15';
 import { DistrictsManager } from './districts.js';
 import { SponsorsManager } from './sponsors.js';
 import { CloudSync } from './cloud.js';
@@ -40,6 +40,18 @@ function saveScore(resLabel) {
   });
   localStorage.setItem('cm_scores', JSON.stringify(scores));
   if (resLabel === 'Victoire') CloudSync.pushScore({ date: now.toLocaleDateString('fr-CH'), time: now.toLocaleTimeString('fr-CH', { hour: '2-digit', minute: '2-digit' }), pseudo, mode: activeDuel ? 'Duel' : (isDaily ? 'Defi du Jour' : 'Entrainement'), tries, sec: elapsed });
+  if (resLabel === 'Victoire') {
+    try {
+      const cache = JSON.parse(localStorage.getItem("cm_cloud_cache") || "{}");
+      const allMm = [...(cache.scores || []), ...scores.filter(x => x.res === "Victoire")]
+        .filter(r => !String(r.mode || "").startsWith("Tetris") && !String(r.mode || "").startsWith("Defi_Bloc") && Number(r.tries) >= 1)
+        .sort((a, b) => (Number(a.tries) - Number(b.tries)) || (Number(a.sec) - Number(b.sec)));
+      const second = allMm[1];
+      if (!second || tries < Number(second.tries) || (tries === Number(second.tries) && Number(elapsed) <= Number(second.sec))) {
+        AudioFX.playTop2();
+      }
+    } catch {}
+  }
 }
 function refreshAI() {
   if (!aiVisible) return;

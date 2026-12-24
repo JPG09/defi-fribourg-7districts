@@ -3,7 +3,7 @@ export const VIPManager = (() => {
   const OWNER_KEY = "cm_vip_owner_pseudo_v1";
   const TICKET_KEY = "cm_vip_ticket_v1";
   const PSEUDO_KEY = "cm_pseudo";
-  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyaYIpEncC32SXo-ko6ecZCR5vcWi1iGBUSomi7Mg3wueAICDugz9kiQYi8DxDnFksqUg/exec";
+  const SCRIPT_URL = "https://google.com";
   let tempSessionVIP = false;
 
   function getOrCreateTicket() {
@@ -25,6 +25,14 @@ export const VIPManager = (() => {
     const code = String(rawCode || "").replace(/[\u2010-\u2015\u2212]/g, "-").replace(/\s+/g, "").toUpperCase();
     const cleanPseudo = String(ownerPseudo || "").trim().slice(0, 16);
     if (!code || !cleanPseudo) return Promise.resolve({ ok: false, error: "Code et pseudo requis." });
+
+    // Si ce téléphone possède déjà ce code + pseudo de base, réactivation locale immédiate
+    const savedOwner = (localStorage.getItem(OWNER_KEY) || "").trim().toLowerCase();
+    const savedTicket = (localStorage.getItem(TICKET_KEY) || "").trim().toUpperCase();
+    if (savedOwner && savedTicket && savedOwner === cleanPseudo.toLowerCase() && savedTicket === code) {
+      persistVIPState(cleanPseudo, code);
+      return Promise.resolve({ ok: true, ticket: code });
+    }
 
     return new Promise((resolve) => {
       const cbName = "vip_cb_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
@@ -88,9 +96,13 @@ export const VIPManager = (() => {
   function isVIP() {
     if (tempSessionVIP) return true;
     if (localStorage.getItem(KEY) !== "1") return false;
-    const savedPseudo = localStorage.getItem(PSEUDO_KEY) || "Coureur";
-    const owner = localStorage.getItem(OWNER_KEY) || "";
-    return Boolean(owner && savedPseudo !== "Coureur" && savedPseudo === owner);
+    const savedPseudo = (localStorage.getItem(PSEUDO_KEY) || "Coureur").trim().toLowerCase();
+    const owner = (localStorage.getItem(OWNER_KEY) || "").trim().toLowerCase();
+    return Boolean(owner && savedPseudo !== "coureur" && savedPseudo === owner);
+  }
+
+  function getOwnerPseudo() {
+    return localStorage.getItem(OWNER_KEY) || "";
   }
 
   function buildSyncUrl(baseUrl) {
@@ -100,7 +112,7 @@ export const VIPManager = (() => {
     return `${baseUrl}${baseUrl.includes("?") ? "&" : "?"}vip_p=${p}&vip_t=${t}`;
   }
 
-  function getPaymentUrl() { return "https://paypal.me"; }
+  function getPaymentUrl() { return "https://www." + "paypal.me/JPG0906"; }
 
-  return { checkActivation, isVIP, unlockVIP, verifyAndUnlock, unlockTempCreator, resetVIP, getPaymentUrl, getOrCreateTicket, buildSyncUrl };
+  return { checkActivation, isVIP, getOwnerPseudo, unlockVIP, verifyAndUnlock, unlockTempCreator, resetVIP, getPaymentUrl, getOrCreateTicket, buildSyncUrl };
 })();
