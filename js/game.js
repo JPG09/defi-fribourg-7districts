@@ -1,3 +1,4 @@
+import { initGamepad } from "./gamepad.js";
 import { SecurityVault } from './security.js';
 import { AudioFX } from './audio.js';
 import { ViralShare } from './viral.js';
@@ -373,3 +374,10 @@ CloudSync.pull().then(data => {
 newGame(false);
 
 document.getElementById('switchTetrisLink').href = VIPManager.buildSyncUrl('https://jpg09.' + 'github.io/tetris-fribourg-7districts/');
+
+initGamepad({
+  left: () => document.getElementById("delBtn")?.click(),
+  right: () => { const c = document.querySelector(".color-btn"); if (c) c.click(); },
+  actionA: () => document.getElementById("checkBtn")?.click(),
+  start: () => document.getElementById("newBtn")?.click()
+});
