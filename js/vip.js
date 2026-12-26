@@ -3,7 +3,7 @@ export const VIPManager = (() => {
   const OWNER_KEY = "cm_vip_owner_pseudo_v1";
   const TICKET_KEY = "cm_vip_ticket_v1";
   const PSEUDO_KEY = "cm_pseudo";
-  const SCRIPT_URL = "https://https://google.comAKfycbyaYIpEncC32SXo-ko6ecZCR5vcWi1iGBUSomi7Mg3wueAICDugz9kiQYi8DxDnFksqUg/execAKfycbyaYIpEncC32SXo-ko6ecZCR5vcWi1iGBUSomi7Mg3wueAICDugz9kiQYi8DxDnFksqUg/exec";
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyaYIpEncC32SXo-ko6ecZCR5vcWi1iGBUSomi7Mg3wueAICDugz9kiQYi8DxDnFksqUg/exec";
   let tempSessionVIP = false;
 
   function getOrCreateTicket() {
