@@ -44,7 +44,7 @@ function saveScore(resLabel) {
   if (resLabel === 'Victoire') {
     try {
       const cache = JSON.parse(localStorage.getItem("cm_cloud_cache") || "{}");
-      const allMm = [...(cache.scores || []).filter(r => !String(r.mode || "").startsWith("Defi_Bloc")), ...scores.filter(x => x.res === "Victoire")]
+      const allMm = [...(cache.scores || []).filter(r => !/^(Defi_Bloc|Tetris)/.test(String(r.mode || ""))), ...scores.filter(x => x.res === "Victoire")]
         .filter(r => !String(r.mode || "").startsWith("Tetris") && !String(r.mode || "").startsWith("Defi_Bloc") && Number(r.tries) >= 1)
         .sort((a, b) => (Number(a.tries) - Number(b.tries)) || (Number(a.sec) - Number(b.sec)));
       const second = allMm[1];
@@ -192,7 +192,7 @@ document.getElementById('pseudoBtn').addEventListener('click', () => {
   }
 });
 
-document.getElementById('txtBtn').addEventListener('click', () => ViralShare.exportTop30((CloudSync.getCached().scores || []).filter(r => !String(r.mode || "").startsWith("Defi_Bloc"))));
+document.getElementById('txtBtn').addEventListener('click', () => ViralShare.exportTop30((CloudSync.getCached().scores || []).filter(r => !/^(Defi_Bloc|Tetris)/.test(String(r.mode || "")))));
 document.getElementById('mecenesCsvBtn').addEventListener('click', () => ViralShare.exportMecenesTXT(CloudSync.getCached().mecenes));
 document.getElementById('rulesBtn').addEventListener('click', () => document.getElementById('rulesModal').style.display = 'flex');
 document.getElementById('closeRulesBtn').addEventListener('click', () => document.getElementById('rulesModal').style.display = 'none');
