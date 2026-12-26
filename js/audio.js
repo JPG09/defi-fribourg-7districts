@@ -23,6 +23,12 @@ export const AudioFX = (() => {
     playStep: (hasHit) => beep(hasHit ? 440 : 220, 0.12),
     playWin: () => [523.25, 659.25, 783.99, 1046.50].forEach((f, i) => setTimeout(() => beep(f, 0.15), i * 90)),
     playLose: () => beep(140, 0.35, 'sawtooth'),
+    playTop2: () => {
+      if (!enabled) return;
+      const a = new Audio('assets/top2.mp3');
+      a.volume = 0.8;
+      a.play().catch(e => console.warn("Audio top2 bloqué:", e));
+    },
     toggle: () => { enabled = !enabled; return enabled; }
   };
 })();
