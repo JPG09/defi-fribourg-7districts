@@ -393,6 +393,6 @@ document.getElementById('switchTetrisLink').href = VIPManager.buildSyncUrl('http
 initGamepad({
   left: () => document.getElementById("delBtn")?.click(),
   right: () => { const c = document.querySelector(".color-btn"); if (c) c.click(); },
-  actionA: () => document.getElementById("checkBtn")?.click(),
+  actionA: () => document.getElementById("goBtn")?.click(),
   start: () => document.getElementById("newBtn")?.click()
 });

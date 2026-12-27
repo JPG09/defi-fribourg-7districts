@@ -23,9 +23,9 @@ export const GameUI = (() => {
     board.appendChild(row); board.scrollTop = board.scrollHeight;
   }
   function updateDistrictBar(stage) {
-    document.getElementById('districtName').textContent = stage.name;
-    document.getElementById('kmProgress').textContent = `${stage.km} / 180 km`;
-    document.getElementById('districtBar').style.width = `${Math.max(14, Math.round((stage.km / 180) * 100))}%`;
+    if (document.getElementById('districtName')) document.getElementById('districtName').textContent = stage.name;
+    if (document.getElementById('kmProgress')) document.getElementById('kmProgress').textContent = `${stage.km} / 180 km`;
+    if (document.getElementById('districtBar')) document.getElementById('districtBar').style.width = `${Math.max(14, Math.round((stage.km / 180) * 100))}%`;
   }
   function setBanner(type, text) {
     const b = document.getElementById('banner');
