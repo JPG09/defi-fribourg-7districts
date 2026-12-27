@@ -225,23 +225,26 @@ document.getElementById('waBtn').addEventListener('click', () => {
 });
 
 document.getElementById('instaBtn').addEventListener('click', () => {
-  const duelUrl = lastDuelUrl || "";
-  const { dataUrl, fullUrl } = ViralShare.buildStoryDataUrl({
-    tries, elapsed, streak, rankText: getRank(tries, elapsed),
-    isWin: over && history.at(-1)?.ok === codeLen, history, pseudo, duelUrl
-  });
+  const c = document.getElementById('storyCanvas'), cx = c.getContext('2d');
+  cx.fillStyle = '#090d16'; cx.fillRect(0, 0, 1080, 1920);
+  cx.fillStyle = '#111827'; cx.beginPath(); cx.roundRect(80, 200, 920, 1480, 48); cx.fill();
+  cx.strokeStyle = '#38bdf8'; cx.lineWidth = 4; cx.stroke();
+  cx.fillStyle = '#f8fafc'; cx.font = 'bold 54px sans-serif'; cx.textAlign = 'center';
+  cx.fillText('🔐 DÉFI CODE 7 DISTRICTS', 540, 320);
+  cx.fillStyle = '#fbbf24'; cx.font = 'bold 42px sans-serif'; cx.fillText(`👤 ${pseudo || "Coureur"}`, 540, 410);
+  cx.fillStyle = '#4ade80'; cx.font = 'bold 72px sans-serif'; cx.fillText(`${tries} / 10 ESSAIS`, 540, 560);
+  cx.fillStyle = '#38bdf8'; cx.font = 'bold 38px sans-serif'; cx.fillText(`⏱ Chrono : ${elapsed}s • 🔥 Série : ${streak}`, 540, 640);
+  const fullUrl = lastDuelUrl || `${window.location.origin}${window.location.pathname}`;
+  cx.fillStyle = '#f8fafc'; cx.font = 'bold 34px sans-serif'; cx.fillText('Peux-tu faire mieux que moi ? 👇', 540, 1490);
+  cx.fillStyle = '#4ade80'; cx.font = 'bold 28px monospace'; cx.fillText(`🔗 ${fullUrl.replace(/^https?:\/\//, '').slice(0, 42)}`, 540, 1550);
+  const dataUrl = c.toDataURL('image/png');
   document.getElementById('storyPreviewImg').src = dataUrl;
   document.getElementById('storyActiveLink').value = fullUrl;
   document.getElementById('downloadStoryFileBtn').href = dataUrl;
   document.getElementById('storyModal').style.display = 'flex';
 });
-document.getElementById('copyStoryLinkBtn')?.addEventListener('click', () => {
-  const inp = document.getElementById('storyActiveLink');
-  if (inp && inp.value) { inp.select(); navigator.clipboard.writeText(inp.value); alert("✅ Lien de story copié !"); }
-});
-document.getElementById('closeStoryModalBtn')?.addEventListener('click', () => {
-  document.getElementById('storyModal').style.display = 'none';
-});
+document.getElementById('copyStoryLinkBtn')?.addEventListener('click', () => { const i = document.getElementById('storyActiveLink'); i.select(); navigator.clipboard.writeText(i.value); alert('✅ Lien copié !'); });
+document.getElementById('closeStoryModalBtn')?.addEventListener('click', () => document.getElementById('storyModal').style.display = 'none');
 
 document.getElementById('friendBtn').addEventListener('click', () => {
   customCode = []; GameUI.renderPegs('customPegs', customCode);
