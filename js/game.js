@@ -1,7 +1,7 @@
 import { initGamepad } from "./gamepad.js";
 import { SecurityVault } from './security.js';
 import { AudioFX } from './audio.js';
-import { ViralShare } from './viral.js';
+import { ViralShare } from './viral.js?v=8';
 import { AISolver } from './ai_solver.js';
 import { VIPManager } from './vip.js?v=15';
 import { DistrictsManager } from './districts.js';
@@ -225,7 +225,7 @@ document.getElementById('waBtn').addEventListener('click', () => {
 });
 
 document.getElementById('instaBtn').addEventListener('click', () => {
-  const duelUrl = typeof secret !== "undefined" ? ViralShare.encodeDuel(secret, pseudo, tries, elapsed) : "";
+  const duelUrl = lastDuelUrl || "";
   const { dataUrl, fullUrl } = ViralShare.buildStoryDataUrl({
     tries, elapsed, streak, rankText: getRank(tries, elapsed),
     isWin: over && history.at(-1)?.ok === codeLen, history, pseudo, duelUrl
