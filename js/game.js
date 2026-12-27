@@ -225,6 +225,7 @@ document.getElementById('waBtn').addEventListener('click', () => {
 });
 
 document.getElementById('instaBtn').addEventListener('click', () => {
+  try {
   const c = document.getElementById('storyCanvas'), cx = c.getContext('2d');
   cx.fillStyle = '#090d16'; cx.fillRect(0, 0, 1080, 1920);
   cx.fillStyle = '#111827'; cx.beginPath(); cx.roundRect(80, 200, 920, 1480, 48); cx.fill();
@@ -242,6 +243,7 @@ document.getElementById('instaBtn').addEventListener('click', () => {
   document.getElementById('storyActiveLink').value = fullUrl;
   document.getElementById('downloadStoryFileBtn').href = dataUrl;
   document.getElementById('storyModal').style.display = 'flex';
+  } catch (err) { alert('Erreur Story : ' + err.message); }
 });
 document.getElementById('copyStoryLinkBtn')?.addEventListener('click', () => { const i = document.getElementById('storyActiveLink'); i.select(); navigator.clipboard.writeText(i.value); alert('✅ Lien copié !'); });
 document.getElementById('closeStoryModalBtn')?.addEventListener('click', () => document.getElementById('storyModal').style.display = 'none');
