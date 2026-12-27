@@ -225,10 +225,22 @@ document.getElementById('waBtn').addEventListener('click', () => {
 });
 
 document.getElementById('instaBtn').addEventListener('click', () => {
-  ViralShare.downloadStory({
+  const duelUrl = typeof secret !== "undefined" ? ViralShare.encodeDuel(secret, pseudo, tries, elapsed) : "";
+  const { dataUrl, fullUrl } = ViralShare.buildStoryDataUrl({
     tries, elapsed, streak, rankText: getRank(tries, elapsed),
-    isWin: over && history.at(-1)?.ok === codeLen, history, pseudo
+    isWin: over && history.at(-1)?.ok === codeLen, history, pseudo, duelUrl
   });
+  document.getElementById('storyPreviewImg').src = dataUrl;
+  document.getElementById('storyActiveLink').value = fullUrl;
+  document.getElementById('downloadStoryFileBtn').href = dataUrl;
+  document.getElementById('storyModal').style.display = 'flex';
+});
+document.getElementById('copyStoryLinkBtn')?.addEventListener('click', () => {
+  const inp = document.getElementById('storyActiveLink');
+  if (inp && inp.value) { inp.select(); navigator.clipboard.writeText(inp.value); alert("✅ Lien de story copié !"); }
+});
+document.getElementById('closeStoryModalBtn')?.addEventListener('click', () => {
+  document.getElementById('storyModal').style.display = 'none';
 });
 
 document.getElementById('friendBtn').addEventListener('click', () => {
