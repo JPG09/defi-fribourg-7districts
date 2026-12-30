@@ -1,10 +1,10 @@
 import os
 import json
 import urllib.request
-from datetime import datetime, date
+from datetime import datetime, date, timezone, timedelta
 from PIL import Image, ImageDraw, ImageFont
 
-SHEET_URL = "https://script.google.com/macros/s/AKfycbyaYIpEncC32SXo-ko6ecZCR5vcWi1iGBUSomi7Mg3wueAICDugz9kiQYi8DxDnFksqUg/exec"
+SHEET_URL = "https://google.com"
 TARGET_DATE = date(2027, 5, 28)
 OUT_DIR = "insta_output"
 os.makedirs(OUT_DIR, exist_ok=True)
@@ -26,6 +26,38 @@ def fetch_data():
     except Exception as e:
         print("Erreur lecture Sheets:", e)
         return {"scores": [], "mecenes": []}
+
+def normalize_scores(raw_scores):
+    normalized = []
+    for s in raw_scores:
+        if isinstance(s, dict):
+            normalized.append({
+                "date": str(s.get("date", "")),
+                "pseudo": str(s.get("pseudo", "")).strip() or "Coureur",
+                "mode": str(s.get("mode", "")),
+                "tries": int(s.get("tries", 0) or 0),
+                "sec": float(s.get("sec", 9999) or 9999),
+            })
+        elif isinstance(s, (list, tuple)) and len(s) >= 6:
+            normalized.append({
+                "date": str(s[0]),
+                "pseudo": str(s[2]).strip() or "Coureur",
+                "mode": str(s[3]),
+                "tries": int(s[4] or 0),
+                "sec": float(s[5] or 9999),
+            })
+    return normalized
+
+def count_valid_mecenes(raw_mecenes):
+    valid = []
+    for m in raw_mecenes:
+        if isinstance(m, dict):
+            if str(m.get("pseudo", "")).strip() or str(m.get("code", "")).strip():
+                valid.append(m)
+        elif isinstance(m, (list, tuple)) and len(m) >= 3:
+            if str(m[1]).strip() or str(m[2]).strip():
+                valid.append(m)
+    return len(valid)
 
 def draw_gradient_bg(w, h):
     img = Image.new("RGB", (w, h), "#090d16")
@@ -77,7 +109,7 @@ def make_slide1(mecenes_count):
 
     img.save(os.path.join(OUT_DIR, "slide1_defi.png"))
 
-def make_slide2(scores):
+def make_slide2(raw_scores):
     W, H = 1080, 1350
     img, draw = draw_gradient_bg(W, H)
     f_tag = load_font(32, True)
@@ -85,26 +117,28 @@ def make_slide2(scores):
     f_sec = load_font(36, True)
     f_row = load_font(32, False)
 
+    scores = normalize_scores(raw_scores)
+
     draw.rounded_rectangle([50, 50, W-50, H-50], radius=45, outline="#fbbf24", width=4, fill="#0f172a")
-    draw.text((W//2, 130), "CLASSEMENT SOLIDAIRE DU JOUR", fill="#fbbf24", font=f_tag, anchor="mm")
+    draw.text((W//2, 130), "CLASSEMENT SOLIDAIRE GÉNÉRAL", fill="#fbbf24", font=f_tag, anchor="mm")
     draw.text((W//2, 205), "★ PODIUM TOP 3 ★", fill="#ffffff", font=f_title, anchor="mm")
 
     mm_scores = [
         s for s in scores
-        if not str(s.get("mode", "")).startswith("Tetris")
-        and not str(s.get("mode", "")).startswith("Defi_Bloc")
-        and int(s.get("tries", 0)) >= 1
+        if not s["mode"].startswith("Tetris")
+        and not s["mode"].startswith("Defi_Bloc")
+        and s["tries"] >= 1
     ]
-    mm_scores.sort(key=lambda x: (int(x.get("tries", 99)), float(x.get("sec", 9999))))
+    mm_scores.sort(key=lambda x: (x["tries"], x["sec"]))
 
     tet_scores = [
         s for s in scores
-        if str(s.get("mode", "")).startswith("Tetris")
-        or str(s.get("mode", "")).startswith("Defi_Bloc")
+        if s["mode"].startswith("Tetris")
+        or s["mode"].startswith("Defi_Bloc")
     ]
     def parse_pts(s):
         try:
-            return int(str(s.get("mode", "")).split("(")[1].split("pts")[0])
+            return int(s["mode"].split("(")[1].split("pts")[0])
         except Exception:
             return 0
     tet_scores.sort(key=lambda x: -parse_pts(x))
@@ -118,7 +152,8 @@ def make_slide2(scores):
     else:
         for idx, s in enumerate(mm_scores[:3]):
             y = 425 + idx * 80
-            line = f"{ranks[idx]}   {s.get('pseudo', 'Coureur')}  —  {s.get('tries')} essais ({s.get('sec')}s)"
+            sec_str = f"{s['sec']:.1f}".rstrip("0").rstrip(".")
+            line = f"{ranks[idx]}   {s['pseudo']}  —  {s['tries']} essais ({sec_str}s)"
             draw.text((140, y), line, fill="#f8fafc", font=f_row, anchor="lm")
 
     draw.rounded_rectangle([90, 735, W-90, 1145], radius=28, fill="#1e293b", outline="#4ade80", width=2)
@@ -129,7 +164,7 @@ def make_slide2(scores):
         for idx, s in enumerate(tet_scores[:3]):
             y = 880 + idx * 80
             pts = parse_pts(s)
-            line = f"{ranks[idx]}   {s.get('pseudo', 'Coureur')}  —  {pts} pts"
+            line = f"{ranks[idx]}   {s['pseudo']}  —  {pts} pts"
             draw.text((140, y), line, fill="#f8fafc", font=f_row, anchor="lm")
 
     draw.text((W//2, 1225), "Soutiens l'AEMO & SEP Fribourg dès 5 CHF ♥", fill="#fbbf24", font=f_tag, anchor="mm")
@@ -137,6 +172,7 @@ def make_slide2(scores):
 
 if __name__ == "__main__":
     data = fetch_data()
-    make_slide1(len(data.get("mecenes", [])))
+    mecenes_count = count_valid_mecenes(data.get("mecenes", []))
+    make_slide1(mecenes_count)
     make_slide2(data.get("scores", []))
-    print("Slides Instagram propres générées !")
+    print(f"Slides Instagram propres générées ! ({mecenes_count} mécènes validés)")
