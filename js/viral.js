@@ -104,41 +104,75 @@ export const ViralShare = {
 
   exportTop30(cloudScores = []) {
     const local = JSON.parse(localStorage.getItem('cm_scores') || '[]');
-    const all = cloudScores.length ? cloudScores : local;
-    if (!all.length) { alert('Joue au moins une partie pour afficher le classement Top 30 !'); return; }
-    const top30 = [...all]
-      
-      .sort((a, b) => Number(a.sec) - Number(b.sec) || a.tries - b.tries)
-      .slice(0, 30);
+    const raw = cloudScores.length ? cloudScores : local;
+    if (!raw.length) { alert('Joue au moins une partie pour afficher le classement Top 30 !'); return; }
 
-    const rowsHtml = top30.map((r, idx) => `
+    const all = raw.map(r => Array.isArray(r) ? ({
+      date: r[0], pseudo: r[2], mode: r[3], tries: Number(r[4] || 0), sec: Number(r[5] || 0)
+    }) : ({
+      date: r.date, pseudo: r.pseudo, mode: r.mode, tries: Number(r.tries || 0), sec: Number(r.sec || 0)
+    }));
+
+    const fmtDate = (d) => String(d || '').includes('T') ? new Date(d).toLocaleDateString('fr-CH') : (d || '-');
+
+    const codeTop = all
+      .filter(r => !/^(Defi_Bloc|Tetris)/.test(String(r.mode || '')) && r.tries >= 1)
+      .sort((a, b) => a.tries - b.tries || a.sec - b.sec)
+      .slice(0, 15);
+
+    const parsePts = (m) => { const match = String(m || '').match(/\((\d+)\s*pts/i); return match ? Number(match[1]) : 0; };
+    const blocTop = all
+      .filter(r => /^(Defi_Bloc|Tetris)/.test(String(r.mode || '')))
+      .map(r => ({ ...r, pts: parsePts(r.mode) }))
+      .sort((a, b) => b.pts - a.pts || a.sec - b.sec)
+      .slice(0, 15);
+
+    const codeRows = codeTop.map((r, idx) => `
       <tr>
         <td><b>#${idx + 1}</b></td>
-        <td style="color:#16a34a;font-weight:bold">${this.formatTime(r.sec)}</td>
-        <td>${r.tries} / 10</td>
         <td><b>${r.pseudo || 'Coureur'}</b></td>
+        <td style="color:#38bdf8;font-weight:bold">${r.tries} / 10</td>
+        <td style="color:#4ade80;font-weight:bold">${this.formatTime(r.sec)}</td>
         <td>${r.mode || 'Défi'}</td>
-        <td>${String(r.date).includes('T') ? new Date(r.date).toLocaleDateString('fr-CH') : r.date}</td>
+        <td>${fmtDate(r.date)}</td>
+      </tr>`).join('');
+
+    const blocRows = blocTop.map((r, idx) => `
+      <tr>
+        <td><b>#${idx + 1}</b></td>
+        <td><b>${r.pseudo || 'Coureur'}</b></td>
+        <td style="color:#fbbf24;font-weight:bold">${r.pts} pts</td>
+        <td>${r.tries}</td>
+        <td style="color:#4ade80">${this.formatTime(r.sec)}</td>
+        <td>${fmtDate(r.date)}</td>
       </tr>`).join('');
 
     const docHtml = `<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       <title>Classement Top 30 — Défi 7 Districts 180 km</title>
       <style>
-        body{font-family:sans-serif;background:#0f172a;color:#f8fafc;padding:24px;font-size:20px;line-height:1.5}
-        h1{color:#38bdf8;font-size:28px;margin-bottom:6px}
-        .sub{color:#94a3b8;font-size:18px;margin-bottom:20px}
-        table{width:100%;border-collapse:collapse;background:#1e293b;border-radius:12px;overflow:hidden;font-size:20px}
-        th,td{padding:14px 16px;text-align:left;border-bottom:1px solid #334155}
-        th{background:#0284c7;color:#fff;font-size:18px;text-transform:uppercase}
+        body{font-family:sans-serif;background:#0f172a;color:#f8fafc;padding:20px;font-size:18px;line-height:1.4}
+        h1{color:#38bdf8;font-size:26px;margin-bottom:4px}
+        h2{color:#fbbf24;font-size:21px;margin:26px 0 10px}
+        .sub{color:#94a3b8;font-size:16px;margin-bottom:18px}
+        table{width:100%;border-collapse:collapse;background:#1e293b;border-radius:12px;overflow:hidden;font-size:17px}
+        th,td{padding:12px 14px;text-align:left;border-bottom:1px solid #334155}
+        th{background:#0284c7;color:#fff;font-size:15px;text-transform:uppercase}
+        .bloc th{background:#15803d}
         tr:nth-child(even){background:#162032}
-        .btn{display:inline-block;margin-bottom:18px;padding:12px 22px;background:#22c55e;color:#090d16;font-weight:bold;border-radius:10px;text-decoration:none;font-size:18px;cursor:pointer;border:none}
+        .btn{display:inline-block;margin-bottom:10px;padding:10px 20px;background:#22c55e;color:#090d16;font-weight:bold;border-radius:10px;border:none;font-size:16px;cursor:pointer}
       </style></head><body>
-      <h1>🏆 CLASSEMENT TOP 30 (TRIÉ PAR CHRONO)</h1>
-      <div class="sub">Défi Solidaire 7 Districts (180 km) — Défi du Jour & Entraînement • © JPG</div>
+      <h1>🏆 CLASSEMENT OFFICIEL TOP 30</h1>
+      <div class="sub">Défi Solidaire 7 Districts (180 km) — Mis à jour en direct • © JPG</div>
       <button class="btn" onclick="window.print()">🖨️ Imprimer / Sauver en PDF</button>
-      <table><thead><tr><th>Rang</th><th>Chrono</th><th>Essais</th><th>Pseudo</th><th>Mode</th><th>Date</th></tr></thead>
-      <tbody>${rowsHtml || '<tr><td colspan="6">Aucune victoire enregistrée pour le moment.</td></tr>'}</tbody></table>
+
+      <h2>🔐 DEFI_CODE — TOP 15 (Essais puis Chrono)</h2>
+      <table><thead><tr><th>Rang</th><th>Pseudo</th><th>Essais</th><th>Chrono</th><th>Mode</th><th>Date</th></tr></thead>
+      <tbody>${codeRows || '<tr><td colspan="6">Aucune victoire enregistrée.</td></tr>'}</tbody></table>
+
+      <h2>🧱 DEFI_BLOC — TOP 15 (Meilleurs Scores)</h2>
+      <table class="bloc"><thead><tr><th>Rang</th><th>Pseudo</th><th>Score</th><th>Lignes</th><th>Temps</th><th>Date</th></tr></thead>
+      <tbody>${blocRows || '<tr><td colspan="6">Aucun score enregistré.</td></tr>'}</tbody></table>
       </body></html>`;
 
     const blob = new Blob([docHtml], { type: 'text/html;charset=utf-8' });

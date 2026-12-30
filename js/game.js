@@ -191,7 +191,7 @@ document.getElementById('pseudoBtn').addEventListener('click', () => {
   }
 });
 
-document.getElementById('txtBtn').addEventListener('click', () => ViralShare.exportTop30((CloudSync.getCached().scores || []).filter(r => !/^(Defi_Bloc|Tetris)/.test(String(r.mode || "")))));
+document.getElementById('txtBtn').addEventListener('click', async () => { if (typeof CloudSync !== 'undefined' && CloudSync.fetchAll) { try { await CloudSync.fetchAll(); } catch(e){} } ViralShare.exportTop30(CloudSync.getCached().scores || []); });
 document.getElementById('mecenesCsvBtn').addEventListener('click', () => ViralShare.exportMecenesTXT(CloudSync.getCached().mecenes));
 document.getElementById('rulesBtn').addEventListener('click', () => document.getElementById('rulesModal').style.display = 'flex');
 document.getElementById('closeRulesBtn').addEventListener('click', () => document.getElementById('rulesModal').style.display = 'none');
