@@ -21,8 +21,9 @@ def load_font(size, bold=False):
 
 def fetch_data():
     try:
-        req = urllib.request.urlopen(SHEET_URL, timeout=15)
-        return json.loads(req.read().decode("utf-8"))
+        req = urllib.request.Request(SHEET_URL, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            return json.loads(resp.read().decode("utf-8", errors="replace"))
     except Exception as e:
         print("Erreur lecture Sheets:", e)
         return {"scores": [], "mecenes": []}
