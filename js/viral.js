@@ -103,7 +103,7 @@ export const ViralShare = {
   },
 
   exportTop30(cloudScores = []) {
-    const local = JSON.parse(localStorage.getItem('cm_scores') || '[]');
+    const local = [...JSON.parse(localStorage.getItem('cm_scores') || '[]'), ...JSON.parse(localStorage.getItem('tet_scores') || '[]')];
     const raw = cloudScores.length ? cloudScores : local;
     if (!raw.length) { alert('Joue au moins une partie pour afficher le classement Top 30 !'); return; }
 
